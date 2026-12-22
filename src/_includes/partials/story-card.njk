@@ -1,0 +1,9 @@
+{% set a = authors | authorById(story.data.authorId) %}
+<article class="story-card" data-age-group="{{ story.data.ageGroup }}">
+  <a href="{{ ("/stories/" + story.fileSlug + "/") | url }}" aria-label="Read {{ story.data.title }}"><img src="{{ story.data.image | url }}" alt="{{ story.data.alt }}" loading="lazy" /></a>
+  <div class="body"><div class="card-meta"><span class="chip {{ story.data.ageGroup | ageChipClass }}">{{ story.data.ages }}</span><span class="chip plain">{{ story.data.minutes }} min read</span><span class="chip plain">{{ story.data.date | formatDate }}</span></div>
+  <h4><a href="{{ ("/stories/" + story.fileSlug + "/") | url }}">{{ story.data.title }}</a></h4>
+  <p class="blurb">{{ story.data.blurb }}</p>
+  <p class="byline">by <a href="{{ ("/authors/" + a.id + "/") | url }}">{{ a.name }}</a></p>
+  </div>
+</article>

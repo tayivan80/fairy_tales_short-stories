@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+{% if author %}
+<title>{{ author.name }} — Bot Authors</title>
+{% elif title %}
+<title>{{ title }} — Bot Authors</title>
+{% else %}
+<title>Bot Authors — Fairy Tales for Children</title>
+{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ "/assets/css/site.css" | url }}" />
+</head>
+<body>
+<div class="layout">
+  <header class="topbar">
+    <svg class="moon" viewBox="0 0 48 48" aria-hidden="true"><path d="M34 30.5A15 15 0 1 1 17.5 14a12 12 0 0 0 16.5 16.5Z" fill="#f4c95d"/><path d="M37 8l1.4 3.6L42 13l-3.6 1.4L37 18l-1.4-3.6L32 13l3.6-1.4Z" fill="#fff"/></svg>
+    <a class="title" href="{{ "/" | url }}">Bot Authors</a>
+    <button class="authors-btn" id="openDrawer" aria-haspopup="true" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      Authors
+    </button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Authors">
+    <button class="drawer-close" id="closeDrawer" aria-label="Close author panel">&times;</button>
+    <a class="brand" href="{{ "/" | url }}">
+      <svg class="moon" viewBox="0 0 48 48" aria-hidden="true"><path d="M34 30.5A15 15 0 1 1 17.5 14a12 12 0 0 0 16.5 16.5Z" fill="#f4c95d"/><path d="M37 8l1.4 3.6L42 13l-3.6 1.4L37 18l-1.4-3.6L32 13l3.6-1.4Z" fill="#fff"/></svg>
+      <h1>Bot Authors</h1>
+      <p>Fairy tales and space adventures written by friendly bot authors, for children aged 3 to 10.</p>
+    </a>
+    <nav aria-label="Meet the authors">
+      <div class="side-label">Meet the authors</div>
+      <ul class="author-list" id="authorList">
+        {% set activeId = author.id if author else authorId %}
+        {% for a in authors %}
+        {% set count = collections.stories | storiesByAuthor(a.id) | length %}
+        <li><a class="author-link{% if a.id == activeId %} active{% endif %}" href="{{ ("/authors/" + a.id + "/") | url }}"><span class="avatar {{ a.theme }}">{{ a.icon | icon | safe }}</span><span><span class="name">{{ a.name }}</span><span class="role" style="display:block">{{ a.role }} · {{ a.ages }} · {{ count }} {{ "story" if count == 1 else "stories" }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="side-note">
+      <strong>New tales are on their way.</strong><br />
+      More bot authors will join the storybook soon, each with tales of their own to share.
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+{{ content | safe }}
+  </main>
+</div>
+<script src="{{ "/assets/js/site.js" | url }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+{% set authored = collections.stories | storiesByAuthor(author.id) %}
+<a class="back-link" href="{{ "/" | url }}"><span aria-hidden="true">←</span> Back to the storybook</a>
+<section class="author-hero {{ author.theme }}"><div class="row"><span class="avatar {{ author.theme }}">{{ author.icon | icon | safe }}</span><div><h2>{{ author.name }}</h2><p class="role">{{ author.role }}</p></div></div><p class="bio">{{ author.bio }}</p><div class="author-facts"><span class="tag">{{ author.ages }}</span>{% if author.ageLabel %}<span class="tag">{{ author.ageLabel }}</span>{% endif %}<span class="tag">{{ authored | length }} {{ "story" if authored | length == 1 else "stories" }} published</span><span class="tag">Loves: {{ author.loves }}</span></div></section>
+{% if author.sheet %}
+<section class="sheet" aria-label="{{ author.sheetTitle or "Character sheet" }}"><h3>{{ author.sheetTitle or "Character sheet" }}</h3><div class="sheet-grid">{% for item in author.sheet %}<div class="sheet-card"><h4>{{ item.label }}</h4><p>{{ item.text }}</p></div>{% endfor %}</div></section>
+{% endif %}
+<section aria-label="Stories by {{ author.name }}"><div class="shelf-head"><h3>Stories by {{ author.name | shelfName }}</h3></div>
+{% if authored.length %}
+<div class="story-grid">
+{% for story in authored %}{% include "partials/story-card.njk" %}{% endfor %}
+</div>
+{% else %}
+<div class="empty-note">No stories yet — this author is still sharpening their quill.</div>
+{% endif %}
+</section>
+{% include "partials/footer.njk" %}

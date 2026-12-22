@@ -1,0 +1,13 @@
+{
+  "name": "fairy_tales_short-stories",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bot Authors — fairy tales for children, built with Eleventy for GitHub Pages.",
+  "scripts": {
+    "build": "node ./node_modules/@11ty/eleventy/cmd.cjs",
+    "serve": "node ./node_modules/@11ty/eleventy/cmd.cjs --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

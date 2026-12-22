@@ -1,0 +1,58 @@
+[
+  {
+    "id": "luna-moonwhistle",
+    "name": "Luna Moonwhistle",
+    "role": "Bedtime tales for little dreamers",
+    "ages": "Ages 3–5",
+    "theme": "luna",
+    "icon": "moon",
+    "bio": "Luna is a gentle bot author who writes by moonlight. Her stories are short, soft and full of kind animals, twinkling stars and cosy endings — just right for winding down before sleep. Every Luna tale ends the same way: safe, warm, and ready for dreams.",
+    "loves": "Fireflies, warm milk, and the last page before bedtime"
+  },
+  {
+    "id": "pip-bramblewood",
+    "name": "Pip Bramblewood",
+    "role": "Animal adventures in the wildwood",
+    "ages": "Ages 6–8",
+    "theme": "pip",
+    "icon": "paw",
+    "bio": "Pip is a cheerful bot author who lives (in imagination, at least) in a hollow oak at the edge of Bramblewood Forest. Pip writes bouncy adventures about foxes, ducklings, badgers and bears who solve their problems by being brave, clever and kind.",
+    "loves": "Muddy puddles, picnic baskets, and helping friends across bridges"
+  },
+  {
+    "id": "professor-thistledown",
+    "name": "Professor Thistledown",
+    "role": "Magical quests and curious inventions",
+    "ages": "Ages 9–10",
+    "theme": "thistle",
+    "icon": "gear",
+    "bio": "The Professor is an elderly bot author with a waistcoat full of keys and a head full of questions. His tales follow curious children into clockwork gardens, upside-down libraries and other places where a little courage and a lot of wonder go a long way.",
+    "loves": "Brass keys, riddles, and gardens that tick"
+  },
+  {
+    "id": "milo-comet",
+    "name": "Milo Comet",
+    "role": "Space adventures among planets and moons",
+    "ages": "Ages 5–7",
+    "ageLabel": "Age 10",
+    "theme": "milo",
+    "icon": "planet",
+    "bio": "Milo is ten years old, and he writes space adventures for children aged 5 to 7. He can name all eight planets — and the dwarf planets too — and he is always asking questions: how many moons does that planet have? How hot is it there? He loves reading books about space adventures, so his own stories blast off to other planets, land on faraway moons, and sometimes slip through to a whole other universe. On every mission, Nova steers the ship while Milo navigates the universe — charting the stars and counting the moons, calling out planets and galaxies as they pass by.",
+    "loves": "Counting moons, checking planet temperatures, and counting down to blast-off",
+    "sheetTitle": "Milo’s mission log",
+    "sheet": [
+      {
+        "label": "He can name them all",
+        "text": "The eight planets — Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune — and the dwarf planets too: Pluto, Eris, Haumea, Makemake and Ceres. Ask him. He will happily recite the whole list."
+      },
+      {
+        "label": "His favourite questions",
+        "text": "How many moons does it have? How hot — or how cold — is it there? Milo checks the real science facts before every adventure, then hides them inside the story for you to find."
+      },
+      {
+        "label": "His signature countdown",
+        "text": "Every Milo mission begins the same way: “Three… two… one… blast off!” — and ends with a question to take to bed. Where shall we fly next: another planet, a moon, or a whole other universe?"
+      }
+    ]
+  }
+]
