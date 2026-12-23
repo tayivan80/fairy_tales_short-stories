@@ -45,8 +45,7 @@ Front-matter rules:
 
 ## 3. Push and check
 
-1. Commit both files and push (to the publishing branch, `main`; during the
-   migration, `refactor`).
+1. Commit both files and push (to the publishing branch, `main`).
 2. GitHub Actions builds the site and deploys it to GitHub Pages
    (usually a minute or two — watch the run under the repo's **Actions** tab).
 3. Open the deployed story page:
