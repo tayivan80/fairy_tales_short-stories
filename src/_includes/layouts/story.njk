@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+{% set a = authors | authorById(authorId) %}
+{% set nav = collections.stories | neighbors(page.fileSlug) %}
+<a class="back-link" href="{{ "/" | url }}"><span aria-hidden="true">←</span> Back to the storybook</a>
+<div class="story-hero"><img src="{{ image | url }}" alt="{{ alt }}" /></div>
+<section class="story-head"><h2>{{ title }}</h2><p class="blurb">{{ blurb }}</p><div class="story-toolbar"><div class="card-meta"><span class="chip {{ ageGroup | ageChipClass }}">{{ ages }}</span><span class="chip plain">{{ minutes }} min read</span><span class="chip plain">Published {{ date | formatDate }}</span></div><p class="byline">by <a href="{{ ("/authors/" + a.id + "/") | url }}">{{ a.name }}</a></p><div class="text-size"><span>Text size</span><button type="button" id="textSmaller" aria-label="Make text smaller">A−</button><button type="button" id="textBigger" aria-label="Make text bigger">A+</button></div></div></section>
+<article class="story-body" id="storyBody">
+{{ content | safe }}
+<div class="the-end"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 30.5A15 15 0 1 1 17.5 14a12 12 0 0 0 16.5 16.5Z" fill="currentColor"/><path d="M37 8l1.4 3.6L42 13l-3.6 1.4L37 18l-1.4-3.6L32 13l3.6-1.4Z" fill="currentColor"/></svg><div class="display">The End</div></div></article>
+<nav class="story-nav" aria-label="More stories">
+{% if nav.newer %}<a href="{{ ("/stories/" + nav.newer.fileSlug + "/") | url }}"><div class="dir">← Newer story</div><div class="t">{{ nav.newer.data.title }}</div></a>{% else %}<span class="spacer"></span>{% endif %}
+{% if nav.older %}<a class="next" href="{{ ("/stories/" + nav.older.fileSlug + "/") | url }}"><div class="dir">Next story →</div><div class="t">{{ nav.older.data.title }}</div></a>{% else %}<a class="next" href="{{ ("/authors/" + a.id + "/") | url }}"><div class="dir">More from this author →</div><div class="t">{{ a.name }}</div></a>{% endif %}
+</nav>
+{% include "partials/footer.njk" %}

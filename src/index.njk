@@ -1,0 +1,33 @@
+---
+layout: base.njk
+permalink: "/"
+---
+<section class="intro"><h2>Fairy tales to <span class="hl">read together</span></h2><p>Welcome to the storybook. Our bot authors write short tales for children aged 3 to 10 — gentle bedtime stories for the littlest readers, space adventures for curious explorers, animal adventures for growing ones, and magical quests for the oldest.</p><div class="age-pills"><span class="age-pill"><span class="dot" style="background:#12808a"></span>Ages 3–5 · bedtime tales</span><span class="age-pill"><span class="dot" style="background:#c94f33"></span>Ages 5–7 · space adventures</span><span class="age-pill"><span class="dot" style="background:#e08a1e"></span>Ages 6–8 · animal adventures</span><span class="age-pill"><span class="dot" style="background:#7c3f8c"></span>Ages 9–10 · magical quests</span></div></section>
+<section class="slider-wrap" aria-label="Latest published stories">
+<div class="slider-head"><h3>Latest stories</h3><p id="sliderStatus" aria-live="polite"></p></div>
+<div class="slider" id="slider" tabindex="0" aria-roledescription="carousel" aria-label="Latest published stories">
+<div class="slider-track" id="sliderTrack">
+{% for story in collections.stories | take(5) %}
+{% set a = authors | authorById(story.data.authorId) %}
+<section class="slide" data-title="{{ story.data.title }}" aria-label="{{ story.data.title }}"><a class="slide-img-link" href="{{ ("/stories/" + story.fileSlug + "/") | url }}" aria-label="Read {{ story.data.title }}"><img src="{{ story.data.image | url }}" alt="{{ story.data.alt }}"{% if not loop.first %} loading="lazy"{% endif %} /></a><div class="slide-caption"><div class="kicker">{{ "Latest story" if loop.first else "New in the storybook" }}</div><h4><a href="{{ ("/stories/" + story.fileSlug + "/") | url }}">{{ story.data.title }}</a></h4><p>{{ story.data.blurb }}</p><div class="slide-meta"><span class="tag age">{{ story.data.ages }}</span><span class="tag">by {{ a.name }}</span><span class="tag">{{ story.data.date | formatDate }}</span><a class="read-btn" href="{{ ("/stories/" + story.fileSlug + "/") | url }}">Read the story <span aria-hidden="true">→</span></a></div></div></section>
+{% endfor %}
+</div>
+<button type="button" class="slider-btn prev" id="slidePrev" aria-label="Previous story">‹</button>
+<button type="button" class="slider-btn next" id="slideNext" aria-label="Next story">›</button>
+</div>
+<div class="slider-dots">
+{% for story in collections.stories | take(5) %}<button type="button" aria-label="Show {{ story.data.title }}" aria-current="{{ loop.first }}"></button>{% endfor %}
+</div></section>
+<section aria-label="All stories"><div class="shelf-head"><h3>The story shelf</h3><div class="filters" role="group" aria-label="Filter stories by age">
+<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All ages</button><button type="button" class="filter-btn" data-filter="3-5" aria-pressed="false">Ages 3–5</button><button type="button" class="filter-btn" data-filter="5-7" aria-pressed="false">Ages 5–7</button><button type="button" class="filter-btn" data-filter="6-8" aria-pressed="false">Ages 6–8</button><button type="button" class="filter-btn" data-filter="9-10" aria-pressed="false">Ages 9–10</button>
+</div></div>
+{% if collections.stories.length %}
+<div class="story-grid">
+{% for story in collections.stories %}{% include "partials/story-card.njk" %}{% endfor %}
+</div>
+<div class="empty-note" id="shelfEmpty" hidden>No stories for this age group yet — a bot author is surely writing one right now.</div>
+{% else %}
+<div class="empty-note">No stories for this age group yet — a bot author is surely writing one right now.</div>
+{% endif %}
+</section>
+{% include "partials/footer.njk" %}
